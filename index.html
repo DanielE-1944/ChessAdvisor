@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessAdvisor — the best chess move from Stockfish, on your Android phone</title>
+<meta name="description" content="ChessAdvisor is an Android chess board with Stockfish built in. Set up any position, tap one button, and see the strongest move with an evaluation. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChessAdvisor — the best chess move from Stockfish">
+<meta property="og:description" content="An Android chess board with Stockfish built in. Works offline.">
+<meta name="theme-color" content="#E9EEF2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23B58863'/%3E%3Ctext x='50' y='74' font-size='72' text-anchor='middle' fill='%23fff'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #E9EEF2;
+    --panel: #F7F9FA;
+    --ink: #18222D;
+    --muted: #566371;
+    --rule: #CBD4DC;
+    --sq-light: #F0D9B5;
+    --sq-dark: #B58863;
+    --go: #1E7A4F;
+    --go-hover: #176240;
+    --hint: #66BB6A;
+    --head: "Secular One", "Arial Hebrew", system-ui, sans-serif;
+    --body: "Assistant", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--go); }
+  a:hover { color: var(--go-hover); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .wrap {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* ---------- header ---------- */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1rem;
+  }
+  .mark {
+    font: 400 1.35rem/1 var(--head);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lang {
+    font: 600 0.95rem var(--body);
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer;
+  }
+  .lang:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: clamp(1.5rem, 5vw, 3.5rem) 4rem;
+  }
+  @media (min-width: 920px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 29rem); gap: 4rem; }
+  }
+  h1 {
+    font: 400 clamp(2.3rem, 5.2vw, 3.7rem)/1.1 var(--head);
+    margin: 0 0 1.1rem;
+    max-width: 13em;
+  }
+  .lead { font-size: 1.2rem; max-width: 34rem; margin: 0 0 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 600 1.15rem/1 var(--body);
+    color: #fff;
+    background: var(--go);
+    text-decoration: none;
+    padding: 1rem 1.6rem;
+    border-radius: 6px;
+  }
+  .btn:hover { background: var(--go-hover); color: #fff; }
+  .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.5rem;
+    margin: 2rem 0 0;
+    font-size: 0.98rem;
+  }
+  .facts > div { display: contents; }
+  .facts [hidden] { display: none; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+
+  /* ---------- demo board ---------- */
+  .demo {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+  .tab {
+    font: 600 0.92rem var(--body);
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+  }
+  .tab:hover { border-color: var(--ink); }
+  .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .stage { display: flex; gap: 0.6rem; align-items: stretch; direction: ltr; }
+  .bar {
+    position: relative;
+    flex: none;
+    width: 14px;
+    border-radius: 3px;
+    background: #2A3037;
+    overflow: hidden;
+  }
+  .bar .fill {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 50%;
+    background: #fff;
+    transition: height 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1px;
+    background: var(--hint);
+  }
+  #board {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 3px;
+  }
+  #board .piece {
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Apple Symbols", sans-serif;
+    font-size: 0.8px;
+    text-anchor: middle;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  #board .piece.w { fill: #fff; stroke: #222; stroke-width: 0.045px; }
+  #board .piece.b { fill: #111; stroke: none; }
+  #board .coord { font: 600 0.2px var(--body); }
+  #board .arrow-line {
+    stroke: var(--go);
+    stroke-width: 0.2px;
+    stroke-linecap: round;
+    fill: none;
+    opacity: 0.92;
+    animation: draw 0.6s 0.15s ease-out backwards;
+  }
+  #board .arrow-head { fill: var(--go); opacity: 0.92; animation: pop 0.2s 0.6s ease-out backwards; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes pop { from { opacity: 0; } }
+  .result {
+    margin-top: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    min-height: 5.6rem;
+  }
+  .result span { display: block; }
+  .result .mv { font-weight: 600; }
+  .note { margin: 0.75rem 0 0; font-size: 0.88rem; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  .sec { border-top: 1px solid var(--rule); padding-block: 3.25rem; }
+  .sec h2 { font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--head); margin: 0 0 1.75rem; }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 46rem;
+    display: grid;
+    gap: 1.5rem;
+    counter-reset: step;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: 1rem;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    grid-row: 1 / span 2;
+    font: 400 2.3rem/1 var(--head);
+    color: var(--go);
+  }
+  .steps h3, .rows dt { font: 600 1.1rem/1.4 var(--body); margin: 0; }
+  .steps p { margin: 0.15rem 0 0; }
+  .rows { margin: 0; max-width: 52rem; }
+  .rows > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .rows > div:last-child { border-bottom: 1px solid var(--rule); }
+  .rows dd { margin: 0; }
+  @media (max-width: 640px) { .rows > div { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .after { margin-top: 2rem; }
+  .sub { font: 600 1.1rem var(--body); margin: 2.5rem 0 0.5rem; }
+  .hash { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.5rem 0 1rem; max-width: 46rem; }
+  code {
+    font: 0.84rem ui-monospace, Consolas, "Courier New", monospace;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+    direction: ltr;
+    unicode-bidi: isolate;
+    word-break: break-all;
+  }
+  .small-btn {
+    font: 600 0.9rem var(--body);
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+  }
+  .small-btn:hover { background: var(--ink); color: #fff; }
+  .faq { max-width: 46rem; }
+  details { border-top: 1px solid var(--rule); padding: 0.95rem 0; }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 1.4rem/1 var(--head); color: var(--go); }
+  details[open] summary::after { content: "\2013"; }
+  details p { margin: 0.6rem 0 0; }
+  .links { margin: 1rem 0 0; padding-inline-start: 1.2rem; }
+  .foot { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.9rem; }
+  .foot p { margin: 0 0 0.4rem; max-width: 46rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">ChessAdvisor</a>
+    <button class="lang" id="langBtn" type="button" lang="he">עברית</button>
+  </header>
+</div>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 data-i18n="h1">Ask Stockfish for the best move</h1>
+        <p class="lead" data-i18n="lead">ChessAdvisor is an Android chess board with Stockfish built in. Set up any position, tap one button, and see the strongest move on the board with an evaluation. It works offline.</p>
+        <div class="actions">
+          <a class="btn" id="dl" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            <span data-i18n="dl">Download APK</span>
+          </a>
+          <a href="#install" data-i18n="how_link">How to install</a>
+        </div>
+        <dl class="facts">
+          <div><dt data-i18n="f_version">Version</dt><dd id="fVersion"></dd></div>
+          <div id="fSizeRow" hidden><dt data-i18n="f_size">Size</dt><dd id="fSize"></dd></div>
+          <div><dt data-i18n="f_req">Requires</dt><dd data-i18n="f_req_v">Android 7.0 or newer, 64-bit ARM phone</dd></div>
+          <div><dt data-i18n="f_lang">Languages</dt><dd data-i18n="f_lang_v">English, Hebrew</dd></div>
+        </dl>
+      </div>
+
+      <div class="demo">
+        <div class="tabs" id="tabs" role="group" aria-label="Examples"></div>
+        <div class="stage">
+          <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+          <svg id="board" viewBox="0 0 8 8" role="img" aria-label="Chessboard"></svg>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <p class="note" data-i18n="demo_note">Example analysis from Stockfish. In the app you get this for any position you set up.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 data-i18n="h_how">How it works</h2>
+      <ol class="steps">
+        <li><h3 data-i18n="s1t">Set up the position</h3><p data-i18n="s1d">Play the moves on the board, or paste a position in FEN format.</p></li>
+        <li><h3 data-i18n="s2t">Choose the thinking time</h3><p data-i18n="s2d">From half a second to ten seconds. More time means a deeper search.</p></li>
+        <li><h3 data-i18n="s3t">Tap “Find the best move”</h3><p data-i18n="s3d">The move is highlighted on the board, with the evaluation and the search depth.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 data-i18n="h_inside">What’s inside</h2>
+      <dl class="rows">
+        <div><dt data-i18n="i1t">Legal moves only</dt><dd data-i18n="i1d">Every move is checked against the rules of chess. A pawn that reaches the last rank becomes a queen.</dd></div>
+        <div><dt data-i18n="i2t">Clear evaluation</dt><dd data-i18n="i2d">Scores are always from White’s point of view, and forced mates are announced, such as “Mate for White in 3 moves”.</dd></div>
+        <div><dt data-i18n="i3t">Tools for analysis</dt><dd data-i18n="i3d">Undo moves, flip the board, and load any position from a FEN string.</dd></div>
+        <div><dt data-i18n="i4t">Hebrew and English</dt><dd data-i18n="i4d">Switch the language inside the app. The layout flips for right-to-left reading.</dd></div>
+        <div><dt data-i18n="i5t">Private by design</dt><dd data-i18n="i5d">The engine runs on your phone. No account, no ads, and the app asks for no permissions.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <h2 data-i18n="h_install">Install on your phone</h2>
+      <ol class="steps">
+        <li><h3 data-i18n="in1t">Download the file</h3><p data-i18n="in1d">Open this page on your phone and tap Download APK. You can also download it on a computer and copy it to the phone.</p></li>
+        <li><h3 data-i18n="in2t">Allow the installation</h3><p data-i18n="in2d">Open the file. Android may ask you to let your browser or file manager install unknown apps. Turn it on for that one app only.</p></li>
+        <li><h3 data-i18n="in3t">Install and open</h3><p data-i18n="in3d">Tap Install. If Google Play Protect shows a warning because the app is not from the Play Store, choose “More details”, then “Install anyway”.</p></li>
+      </ol>
+      <p class="after"><a class="btn" id="dl2" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+        <span data-i18n="dl">Download APK</span></a></p>
+
+      <div id="checkBlock" hidden>
+        <h3 class="sub" data-i18n="chk_h">Check the file (optional)</h3>
+        <p data-i18n="chk_label">The SHA-256 checksum of the current file:</p>
+        <div class="hash"><code id="sha"></code><button class="small-btn" id="copyBtn" type="button" data-i18n="copy">Copy</button></div>
+        <p data-i18n="chk_how">On Windows, run this command in PowerShell and compare the result:</p>
+        <code>Get-FileHash ChessAdvisor.apk -Algorithm SHA256</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 data-i18n="h_faq">Questions</h2>
+      <div class="faq">
+        <details><summary data-i18n="q1">Is it safe to install?</summary><p data-i18n="a1">The app asks for no permissions and works without internet. The source code is public, and each release lists a checksum on this page that you can compare against.</p></details>
+        <details><summary data-i18n="q2">Which phones work?</summary><p data-i18n="a2">Android 7.0 or newer with a 64-bit ARM processor, which covers nearly all phones sold in recent years. It does not run on most PC emulators.</p></details>
+        <details><summary data-i18n="q3">A message about 16 KB appears. Is something wrong?</summary><p data-i18n="a3">On some newer phones Android may show a compatibility notice about memory page size when the app starts. You can dismiss it, and the app keeps working.</p></details>
+        <details><summary data-i18n="q4">How do I update?</summary><p data-i18n="a4">Download the newest APK from this page and install it over the old one.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 data-i18n="h_os">Open source</h2>
+      <p style="max-width:46rem;margin:0" data-i18n="os_p">ChessAdvisor uses the Stockfish chess engine (GNU GPL v3) and the chesslib library (Apache License 2.0).</p>
+      <ul class="links">
+        <li><a id="srcApp" href="#" data-i18n="os_app">ChessAdvisor source code</a></li>
+        <li><a href="https://github.com/official-stockfish/Stockfish" rel="noopener" data-i18n="os_sf">Stockfish source code</a></li>
+        <li><a href="https://github.com/bhlangonijr/chesslib" rel="noopener" data-i18n="os_cl">chesslib source code</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-i18n="foot1">This site is not affiliated with the Stockfish developers or Google.</p>
+    <p data-i18n="foot2">Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== עדכן כאן אחרי בניית ה-APK ===== */
+  var CONFIG = {
+    version: '1.0',
+    sizeMB: '82',      // גודל הקובץ ב-MB. ריק = השורה לא מוצגת
+    apkUrl: 'https://github.com/DanielE-1944/ChessAdvisor/releases/latest/download/ChessAdvisor.apk',
+    sha256: '8D34629AAACA008731B8359D287838771AFA79C67D01E3642B82184CA98B2392', // ה-SHA-256 של ChessAdvisor.apk. ריק = הבלוק לא מוצג
+    sourceUrl: 'https://github.com/DanielE-1944/ChessAdvisor'
+  };
+
+  /* ===== עמדות לדוגמה: המהלכים וההערכות חושבו עם Stockfish ===== */
+  var EXAMPLES = [
+    { key: 'opening', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', best: 'd2d4', cp: 18, depth: 19 },
+    { key: 'trap',    fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', best: 'h5f7', mate: 1 },
+    { key: 'najdorf', fen: 'rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6', best: 'e7e5', cp: 38, depth: 20 }
+  ];
+
+  /* ===== תרגום לעברית. האנגלית נלקחת מה-HTML עצמו ===== */
+  var HE = {
+    title: 'ChessAdvisor — המהלך הטוב ביותר בשחמט מ-Stockfish, בטלפון האנדרואיד שלך',
+    desc: 'ChessAdvisor הוא לוח שחמט לאנדרואיד עם Stockfish מובנה. מסדרים כל עמדה, לוחצים על כפתור אחד ורואים את המהלך החזק ביותר עם הערכה. עובד גם בלי אינטרנט.',
+    h1: 'שואלים את Stockfish מה המהלך הכי טוב',
+    lead: 'ChessAdvisor הוא לוח שחמט לאנדרואיד עם Stockfish מובנה. מסדרים כל עמדה, לוחצים על כפתור אחד, ומקבלים על הלוח את המהלך החזק ביותר עם הערכה. האפליקציה עובדת גם בלי אינטרנט.',
+    dl: 'הורדת APK',
+    how_link: 'איך מתקינים',
+    f_version: 'גרסה', f_size: 'גודל', f_req: 'דרישות', f_req_v: 'אנדרואיד 7.0 ומעלה, טלפון 64 ביט (ARM)',
+    f_lang: 'שפות', f_lang_v: 'עברית, אנגלית',
+    demo_note: 'דוגמת ניתוח של Stockfish. באפליקציה מקבלים תוצאה כזו לכל עמדה שמסדרים.',
+    h_how: 'איך זה עובד',
+    s1t: 'מסדרים את העמדה', s1d: 'משחקים את המהלכים על הלוח, או מדביקים עמדה בפורמט FEN.',
+    s2t: 'בוחרים זמן חישוב', s2d: 'מחצי שנייה ועד עשר שניות. ככל שיש יותר זמן, החיפוש עמוק יותר.',
+    s3t: 'לוחצים על “מה המהלך הטוב ביותר?”', s3d: 'המהלך מודגש על הלוח, יחד עם ההערכה ועומק החיפוש.',
+    h_inside: 'מה יש באפליקציה',
+    i1t: 'מהלכים חוקיים בלבד', i1d: 'כל מהלך נבדק מול חוקי השחמט. רגלי שמגיע לשורה האחרונה הופך למלכה.',
+    i2t: 'הערכה ברורה', i2d: 'ההערכה תמיד מנקודת המבט של הלבן, ומט מתחייב מוכרז, למשל “מט ללבן בעוד 3 מהלכים”.',
+    i3t: 'כלים לניתוח', i3d: 'ביטול מהלכים, הפיכת הלוח וטעינת עמדה מכל מחרוזת FEN.',
+    i4t: 'עברית ואנגלית', i4d: 'מחליפים שפה בתוך האפליקציה, והמסך מתהפך לקריאה מימין לשמאל.',
+    i5t: 'פרטיות', i5d: 'המנוע רץ בטלפון שלך. בלי חשבון, בלי פרסומות, והאפליקציה לא מבקשת הרשאות.',
+    h_install: 'התקנה בטלפון',
+    in1t: 'מורידים את הקובץ', in1d: 'פותחים את הדף הזה בטלפון ולוחצים על הורדת APK. אפשר גם להוריד במחשב ולהעתיק לטלפון.',
+    in2t: 'מאשרים התקנה', in2d: 'פותחים את הקובץ. אנדרואיד עשוי לבקש לאשר לדפדפן או למנהל הקבצים להתקין אפליקציות לא מוכרות. מאשרים רק לאפליקציה הזו.',
+    in3t: 'מתקינים ופותחים', in3d: 'לוחצים על התקנה. אם Google Play Protect מציג אזהרה כי האפליקציה לא מגיעה מחנות Play, בוחרים “פרטים נוספים” ואז “התקן בכל זאת”.',
+    chk_h: 'בדיקת הקובץ (לא חובה)', chk_label: 'סיכום הביקורת SHA-256 של הקובץ הנוכחי:', chk_how: 'ב-Windows אפשר להריץ ב-PowerShell את הפקודה הבאה ולהשוות את התוצאה:', copy: 'העתקה',
+    h_faq: 'שאלות נפוצות',
+    q1: 'האם זה בטוח להתקין?', a1: 'האפליקציה לא מבקשת הרשאות ועובדת בלי אינטרנט. קוד המקור פתוח, ולכל גרסה מופיע בדף הזה סיכום ביקורת שאפשר להשוות אליו.',
+    q2: 'באילו טלפונים זה עובד?', a2: 'אנדרואיד 7.0 ומעלה עם מעבד ARM של 64 ביט, וזה כמעט כל טלפון שנמכר בשנים האחרונות. האפליקציה לא תרוץ ברוב האמולטורים של מחשבים.',
+    q3: 'מופיעה הודעה על 16 KB. יש בעיה?', a3: 'בחלק מהטלפונים החדשים אנדרואיד עשוי להציג בהפעלה הודעת תאימות על גודל דף הזיכרון. אפשר לסגור אותה, והאפליקציה ממשיכה לעבוד.',
+    q4: 'איך מעדכנים?', a4: 'מורידים את ה-APK החדש מהדף הזה ומתקינים מעל הישן.',
+    h_os: 'קוד פתוח',
+    os_p: 'ChessAdvisor משתמשת במנוע השחמט Stockfish (רישיון GNU GPL v3) ובספריית chesslib (רישיון Apache 2.0).',
+    os_app: 'קוד המקור של ChessAdvisor', os_sf: 'קוד המקור של Stockfish', os_cl: 'קוד המקור של chesslib',
+    foot1: 'האתר אינו קשור למפתחי Stockfish או ל-Google.',
+    foot2: 'Android הוא סימן מסחרי של Google LLC.'
+  };
+
+  /* ===== מחרוזות דינמיות (הדגמה) ===== */
+  var D = {
+    en: {
+      tabs: { opening: 'Opening', trap: 'Quick mate', najdorf: 'Black to move' },
+      move: 'Best move', evalLabel: 'Evaluation', depth: 'Search depth',
+      wb: 'White is better', bb: 'Black is better', eq: 'Equal',
+      mate: function (n) { return 'Mate for White in ' + n + (n === 1 ? ' move' : ' moves'); },
+      copy: 'Copy', copied: 'Copied', board: 'Chessboard. Suggested move: ', examples: 'Examples', other: 'עברית'
+    },
+    he: {
+      tabs: { opening: 'פתיחה', trap: 'מט מהיר', najdorf: 'תור השחור' },
+      move: 'המהלך המומלץ', evalLabel: 'הערכה', depth: 'עומק חיפוש',
+      wb: 'יתרון ללבן', bb: 'יתרון לשחור', eq: 'שווה',
+      mate: function (n) { return n === 1 ? 'מט ללבן בעוד מהלך אחד' : 'מט ללבן בעוד ' + n + ' מהלכים'; },
+      copy: 'העתקה', copied: 'הועתק', board: 'לוח שחמט. המהלך המומלץ: ', examples: 'דוגמאות', other: 'English'
+    }
+  };
+
+  var lang = 'en';
+  var current = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function svg(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) { e.setAttribute(k, attrs[k]); }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  /* ---------- שפה ---------- */
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.dataset.en === undefined) { n.dataset.en = n.textContent; }
+      n.textContent = (l === 'he' && HE[n.dataset.i18n]) ? HE[n.dataset.i18n] : n.dataset.en;
+    }
+    if (document.documentElement.dataset.enTitle === undefined) {
+      document.documentElement.dataset.enTitle = document.title;
+      document.documentElement.dataset.enDesc = document.querySelector('meta[name="description"]').content;
+    }
+    document.title = l === 'he' ? HE.title : document.documentElement.dataset.enTitle;
+    document.querySelector('meta[name="description"]').content = l === 'he' ? HE.desc : document.documentElement.dataset.enDesc;
+    $('langBtn').textContent = D[l].other;
+    $('langBtn').lang = l === 'he' ? 'en' : 'he';
+    $('tabs').setAttribute('aria-label', D[l].examples);
+    buildTabs();
+    showExample(current, false);
+    try { localStorage.setItem('ca-lang', l); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- לוח ההדגמה ---------- */
+  var GLYPH = { k: '\u265A', q: '\u265B', r: '\u265C', b: '\u265D', n: '\u265E', p: '\u265F' };
+
+  function parseFen(fen) {
+    return fen.split(' ')[0].split('/').map(function (row) {
+      var out = [];
+      row.split('').forEach(function (c) {
+        if (/\d/.test(c)) { for (var j = 0; j < +c; j++) { out.push(null); } } else { out.push(c); }
+      });
+      return out;
+    });
+  }
+
+  function center(sq) {
+    return { x: sq.charCodeAt(0) - 97 + 0.5, y: 7 - (+sq[1] - 1) + 0.5 };
+  }
+
+  function drawBoard(ex) {
+    var b = $('board');
+    while (b.firstChild) { b.removeChild(b.firstChild); }
+    var grid = parseFen(ex.fen);
+    var from = ex.best.slice(0, 2), to = ex.best.slice(2, 4);
+
+    for (var r = 0; r < 8; r++) {
+      for (var f = 0; f < 8; f++) {
+        var rank = 7 - r;
+        var dark = (f + rank) % 2 === 0;
+        b.appendChild(svg('rect', { x: f, y: r, width: 1, height: 1, fill: dark ? '#B58863' : '#F0D9B5' }));
+        var name = String.fromCharCode(97 + f) + (rank + 1);
+        if (name === from || name === to) {
+          b.appendChild(svg('rect', { x: f, y: r, width: 1, height: 1, fill: '#66BB6A', 'fill-opacity': '0.6' }));
+        }
+        var c = svg('text', { x: f + 0.05, y: r + 0.22, class: 'coord', fill: dark ? '#F0D9B5' : '#B58863' });
+        if (f === 0) { c.textContent = String(rank + 1); b.appendChild(c); }
+        if (r === 7) {
+          var cl = svg('text', { x: f + 0.8, y: r + 0.95, class: 'coord', fill: dark ? '#F0D9B5' : '#B58863' }, String.fromCharCode(97 + f));
+          b.appendChild(cl);
+        }
+      }
+    }
+
+    for (var rr = 0; rr < 8; rr++) {
+      for (var ff = 0; ff < 8; ff++) {
+        var p = grid[rr][ff];
+        if (!p) { continue; }
+        var white = p === p.toUpperCase();
+        b.appendChild(svg('text', {
+          x: ff + 0.5, y: rr + 0.5, dy: '0.3px',
+          class: 'piece ' + (white ? 'w' : 'b')
+        }, GLYPH[p.toLowerCase()] + '\uFE0E'));
+      }
+    }
+
+    // חץ המהלך המומלץ
+    var a = center(from), z = center(to);
+    var dx = z.x - a.x, dy = z.y - a.y, len = Math.sqrt(dx * dx + dy * dy);
+    var ux = dx / len, uy = dy / len, headLen = 0.4, half = 0.27;
+    var sx = a.x + ux * 0.18, sy = a.y + uy * 0.18;
+    var tipX = z.x - ux * 0.1, tipY = z.y - uy * 0.1;
+    var baseX = tipX - ux * headLen, baseY = tipY - uy * headLen;
+    b.appendChild(svg('path', {
+      class: 'arrow-line', d: 'M' + sx + ' ' + sy + 'L' + baseX + ' ' + baseY,
+      pathLength: '1', 'stroke-dasharray': '1'
+    }));
+    b.appendChild(svg('polygon', {
+      class: 'arrow-head',
+      points: tipX + ',' + tipY + ' ' +
+        (baseX - uy * half) + ',' + (baseY + ux * half) + ' ' +
+        (baseX + uy * half) + ',' + (baseY - ux * half)
+    }));
+    b.setAttribute('aria-label', D[lang].board + from + ' \u2192 ' + to);
+  }
+
+  /* מחזיר את המספר (נשאר משמאל לימין) ואת התיאור המילולי בנפרד, כדי שבעברית הסדר יהיה תקין */
+  function evalParts(ex) {
+    if (ex.mate) { return { num: '', tag: D[lang].mate(ex.mate) }; }
+    var v = ex.cp / 100;
+    var tag = v > 0 ? D[lang].wb : (v < 0 ? D[lang].bb : D[lang].eq);
+    return { num: (v > 0 ? '+' : '') + v.toFixed(2), tag: tag };
+  }
+
+  function showExample(i, animate) {
+    current = i;
+    var ex = EXAMPLES[i];
+    drawBoard(ex);
+
+    var ratio = ex.mate ? 1 : 1 / (1 + Math.exp(-ex.cp / 200));
+    $('fill').style.height = (ratio * 100).toFixed(1) + '%';
+
+    var res = $('result');
+    while (res.firstChild) { res.removeChild(res.firstChild); }
+    var line1 = document.createElement('span');
+    line1.className = 'mv';
+    var bdi = document.createElement('bdi');
+    bdi.dir = 'ltr';
+    bdi.textContent = ex.best.slice(0, 2) + ' \u2192 ' + ex.best.slice(2, 4);
+    line1.appendChild(document.createTextNode(D[lang].move + ': '));
+    line1.appendChild(bdi);
+    res.appendChild(line1);
+
+    var line2 = document.createElement('span');
+    var ev = evalParts(ex);
+    line2.appendChild(document.createTextNode(D[lang].evalLabel + ': '));
+    if (ev.num) {
+      var bdi2 = document.createElement('bdi');
+      bdi2.dir = 'ltr';
+      bdi2.textContent = ev.num;
+      line2.appendChild(bdi2);
+      line2.appendChild(document.createTextNode(' (' + ev.tag + ')'));
+    } else {
+      line2.appendChild(document.createTextNode(ev.tag));
+    }
+    res.appendChild(line2);
+
+    if (ex.depth) {
+      var line3 = document.createElement('span');
+      line3.textContent = D[lang].depth + ': ' + ex.depth;
+      res.appendChild(line3);
+    }
+
+    var tabs = $('tabs').children;
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].setAttribute('aria-pressed', t === i ? 'true' : 'false');
+    }
+  }
+
+  function buildTabs() {
+    var box = $('tabs');
+    while (box.firstChild) { box.removeChild(box.firstChild); }
+    EXAMPLES.forEach(function (ex, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab';
+      btn.textContent = D[lang].tabs[ex.key];
+      btn.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      btn.addEventListener('click', function () { showExample(i, true); });
+      box.appendChild(btn);
+    });
+  }
+
+  /* ---------- הגדרות כלליות ---------- */
+  function init() {
+    $('dl').href = CONFIG.apkUrl;
+    $('dl2').href = CONFIG.apkUrl;
+    $('srcApp').href = CONFIG.sourceUrl;
+    $('srcApp').rel = 'noopener';
+    $('fVersion').textContent = CONFIG.version;
+    if (CONFIG.sizeMB) {
+      $('fSize').textContent = CONFIG.sizeMB + ' MB';
+      $('fSizeRow').hidden = false;
+    }
+    if (CONFIG.sha256) {
+      $('sha').textContent = CONFIG.sha256;
+      $('checkBlock').hidden = false;
+      $('copyBtn').addEventListener('click', function () {
+        var btn = $('copyBtn');
+        var done = function () {
+          btn.textContent = D[lang].copied;
+          setTimeout(function () { btn.textContent = D[lang].copy; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CONFIG.sha256).then(done, function () {});
+        }
+      });
+    }
+    $('langBtn').addEventListener('click', function () { applyLang(lang === 'he' ? 'en' : 'he'); });
+
+    var saved = null;
+    try { saved = localStorage.getItem('ca-lang'); } catch (e) { /* ignore */ }
+    var browser = (navigator.language || '').toLowerCase();
+    var start = saved || ((browser.indexOf('he') === 0 || browser.indexOf('iw') === 0) ? 'he' : 'en');
+    applyLang(start);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
