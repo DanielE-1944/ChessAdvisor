@@ -1,0 +1,57 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">יועץ שחמט</string>
+    <string name="title">יועץ שחמט עם Stockfish</string>
+    <string name="btn_lang">English</string>
+
+    <string name="turn_white">תור הלבן</string>
+    <string name="turn_black">תור השחור</string>
+    <string name="check">שח!</string>
+    <string name="mate_white_wins">מט! הלבן ניצח</string>
+    <string name="mate_black_wins">מט! השחור ניצח</string>
+    <string name="draw">תיקו</string>
+    <string name="game_over">המשחק נגמר</string>
+
+    <string name="btn_best">מה המהלך הטוב ביותר?</string>
+    <string name="btn_undo">בטל מהלך</string>
+    <string name="btn_flip">הפוך לוח</string>
+    <string name="btn_reset">התחל מחדש</string>
+    <string name="btn_load">טען עמדה (FEN)</string>
+
+    <string name="label_time">זמן חישוב:</string>
+    <string name="label_fen">עמדה בפורמט FEN (אפשר להדביק עמדה ולטעון):</string>
+
+    <string name="thinking">המנוע חושב...</string>
+    <string name="no_moves">אין מהלכים חוקיים בעמדה</string>
+    <string name="best_move_fmt">המהלך המומלץ: %1$s ← %2$s</string>
+    <string name="eval_fmt">הערכה: %1$s</string>
+    <string name="depth_fmt">עומק חיפוש: %1$d</string>
+    <string name="adv_white">(יתרון ללבן)</string>
+    <string name="adv_black">(יתרון לשחור)</string>
+    <string name="adv_equal">(שווה)</string>
+
+    <plurals name="mate_for_white" tools:ignore="UnusedQuantity">
+        <item quantity="one">מט ללבן בעוד מהלך אחד</item>
+        <item quantity="two">מט ללבן בעוד %1$d מהלכים</item>
+        <item quantity="many">מט ללבן בעוד %1$d מהלכים</item>
+        <item quantity="other">מט ללבן בעוד %1$d מהלכים</item>
+    </plurals>
+    <plurals name="mate_for_black" tools:ignore="UnusedQuantity">
+        <item quantity="one">מט לשחור בעוד מהלך אחד</item>
+        <item quantity="two">מט לשחור בעוד %1$d מהלכים</item>
+        <item quantity="many">מט לשחור בעוד %1$d מהלכים</item>
+        <item quantity="other">מט לשחור בעוד %1$d מהלכים</item>
+    </plurals>
+
+    <string name="error_fen">עמדת FEN לא תקינה. נדרש מלך אחד לכל צד ופורמט תקין.</string>
+    <string name="error_engine_missing">קובץ המנוע לא נמצא. ודא ש-libstockfish.so נמצא ב-app/src/main/jniLibs/arm64-v8a, והרץ על טלפון אמיתי (ARM64).</string>
+    <string name="error_engine_failed">המנוע נכשל: %1$s</string>
+
+    <!-- הסדר חייב להתאים ל-TIME_MS ב-MainActivity: 500, 1000, 3000, 5000, 10000 -->
+    <string-array name="time_names">
+        <item>חצי שנייה</item>
+        <item>שנייה אחת</item>
+        <item>3 שניות</item>
+        <item>5 שניות</item>
+        <item>10 שניות</item>
+    </string-array>
+</resources>

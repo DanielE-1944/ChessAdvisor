@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Chess Advisor</string>
+    <string name="title">Chess Advisor with Stockfish</string>
+    <string name="btn_lang">עברית</string>
+
+    <string name="turn_white">White to move</string>
+    <string name="turn_black">Black to move</string>
+    <string name="check">Check!</string>
+    <string name="mate_white_wins">Checkmate! White wins</string>
+    <string name="mate_black_wins">Checkmate! Black wins</string>
+    <string name="draw">Draw</string>
+    <string name="game_over">Game over</string>
+
+    <string name="btn_best">Find the best move</string>
+    <string name="btn_undo">Undo move</string>
+    <string name="btn_flip">Flip board</string>
+    <string name="btn_reset">New game</string>
+    <string name="btn_load">Load position (FEN)</string>
+
+    <string name="label_time">Thinking time:</string>
+    <string name="label_fen">Position in FEN format (you can paste a position and load it):</string>
+
+    <string name="thinking">Engine is thinking...</string>
+    <string name="no_moves">No legal moves in this position</string>
+    <string name="best_move_fmt">Best move: %1$s → %2$s</string>
+    <string name="eval_fmt">Evaluation: %1$s</string>
+    <string name="depth_fmt">Search depth: %1$d</string>
+    <string name="adv_white">(White is better)</string>
+    <string name="adv_black">(Black is better)</string>
+    <string name="adv_equal">(Equal)</string>
+
+    <plurals name="mate_for_white">
+        <item quantity="one">Mate for White in %1$d move</item>
+        <item quantity="other">Mate for White in %1$d moves</item>
+    </plurals>
+    <plurals name="mate_for_black">
+        <item quantity="one">Mate for Black in %1$d move</item>
+        <item quantity="other">Mate for Black in %1$d moves</item>
+    </plurals>
+
+    <string name="error_fen">Invalid FEN position. Exactly one king per side and a valid format are required.</string>
+    <string name="error_engine_missing">Engine file not found. Make sure libstockfish.so is in app/src/main/jniLibs/arm64-v8a, and run on a real ARM64 phone.</string>
+    <string name="error_engine_failed">Engine failed: %1$s</string>
+
+    <!-- The order must match TIME_MS in MainActivity: 500, 1000, 3000, 5000, 10000 -->
+    <string-array name="time_names">
+        <item>Half a second</item>
+        <item>1 second</item>
+        <item>3 seconds</item>
+        <item>5 seconds</item>
+        <item>10 seconds</item>
+    </string-array>
+</resources>
