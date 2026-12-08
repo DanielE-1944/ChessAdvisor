@@ -8,22 +8,23 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ChessAdvisor — the best chess move from Stockfish">
 <meta property="og:description" content="An Android chess board with Stockfish built in. Works offline.">
-<meta name="theme-color" content="#E9EEF2">
+<meta name="theme-color" content="#F3EBDF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23B58863'/%3E%3Ctext x='50' y='74' font-size='72' text-anchor='middle' fill='%23fff'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Secular+One&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page: #E9EEF2;
-    --panel: #F7F9FA;
-    --ink: #18222D;
-    --muted: #566371;
-    --rule: #CBD4DC;
+    --page: #F3EBDF;
+    --panel: #FAF5EC;
+    --ink: #2B1D14;
+    --muted: #6E5846;
+    --rule: #D9C7B0;
     --sq-light: #F0D9B5;
     --sq-dark: #B58863;
-    --go: #1E7A4F;
-    --go-hover: #176240;
+    --go: #8A5A33;
+    --go-hover: #6F4626;
+    --arrow: #1E7A4F;
     --hint: #66BB6A;
     --head: "Secular One", "Arial Hebrew", system-ui, sans-serif;
     --body: "Assistant", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -126,21 +127,21 @@
   .tab {
     font: 600 0.92rem var(--body);
     color: var(--ink);
-    background: #fff;
+    background: var(--page);
     border: 1.5px solid var(--rule);
     border-radius: 4px;
     padding: 0.4rem 0.8rem;
     cursor: pointer;
   }
-  .tab:hover { border-color: var(--ink); }
-  .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tab:hover { border-color: var(--go); }
+  .tab[aria-pressed="true"] { background: var(--go); border-color: var(--go); color: #fff; }
   .stage { display: flex; gap: 0.6rem; align-items: stretch; direction: ltr; }
   .bar {
     position: relative;
     flex: none;
     width: 14px;
     border-radius: 3px;
-    background: #2A3037;
+    background: #3A2A1E;
     overflow: hidden;
   }
   .bar .fill {
@@ -175,19 +176,19 @@
   #board .piece.b { fill: #111; stroke: none; }
   #board .coord { font: 600 0.2px var(--body); }
   #board .arrow-line {
-    stroke: var(--go);
+    stroke: var(--arrow);
     stroke-width: 0.2px;
     stroke-linecap: round;
     fill: none;
     opacity: 0.92;
     animation: draw 0.6s 0.15s ease-out backwards;
   }
-  #board .arrow-head { fill: var(--go); opacity: 0.92; animation: pop 0.2s 0.6s ease-out backwards; }
+  #board .arrow-head { fill: var(--arrow); opacity: 0.92; animation: pop 0.2s 0.6s ease-out backwards; }
   @keyframes draw { from { stroke-dashoffset: 1; } }
   @keyframes pop { from { opacity: 0; } }
   .result {
     margin-top: 0.9rem;
-    background: #fff;
+    background: var(--page);
     border: 1px solid var(--rule);
     border-radius: 4px;
     padding: 0.7rem 0.9rem;
@@ -239,7 +240,7 @@
   .hash { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.5rem 0 1rem; max-width: 46rem; }
   code {
     font: 0.84rem ui-monospace, Consolas, "Courier New", monospace;
-    background: #fff;
+    background: var(--panel);
     border: 1px solid var(--rule);
     border-radius: 4px;
     padding: 0.4rem 0.6rem;
@@ -250,7 +251,7 @@
   .small-btn {
     font: 600 0.9rem var(--body);
     color: var(--ink);
-    background: #fff;
+    background: var(--panel);
     border: 1.5px solid var(--ink);
     border-radius: 4px;
     padding: 0.35rem 0.8rem;
