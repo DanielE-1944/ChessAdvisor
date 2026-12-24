@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Шахматный советник</string>
+    <string name="title">Шахматный советник</string>
+    <string name="btn_lang">Русский</string>
+
+    <string name="turn_white">Ход белых</string>
+    <string name="turn_black">Ход чёрных</string>
+    <string name="check">Шах!</string>
+    <string name="mate_white_wins">Мат! Белые победили</string>
+    <string name="mate_black_wins">Мат! Чёрные победили</string>
+    <string name="draw">Ничья</string>
+    <string name="game_over">Игра окончена</string>
+
+    <string name="btn_best">Найти лучший ход</string>
+    <string name="btn_undo">Отменить ход</string>
+    <string name="btn_flip">Повернуть доску</string>
+    <string name="btn_reset">Новая игра</string>
+    <string name="btn_load">Загрузить позицию (FEN)</string>
+
+    <string name="label_time">Время расчёта:</string>
+    <string name="label_fen">Позиция в формате FEN (можно вставить позицию и загрузить её):</string>
+
+    <string name="thinking">Движок думает...</string>
+    <string name="no_moves">В этой позиции нет допустимых ходов</string>
+    <string name="best_move_fmt">Лучший ход: %1$s → %2$s</string>
+    <string name="eval_fmt">Оценка: %1$s</string>
+    <string name="depth_fmt">Глубина поиска: %1$d</string>
+    <string name="adv_white">(у белых преимущество)</string>
+    <string name="adv_black">(у чёрных преимущество)</string>
+    <string name="adv_equal">(равенство)</string>
+
+    <plurals name="mate_for_white">
+        <item quantity="one">Мат белым в %1$d ход</item>
+        <item quantity="few">Мат белым в %1$d хода</item>
+        <item quantity="many">Мат белым в %1$d ходов</item>
+        <item quantity="other">Мат белым в %1$d хода</item>
+    </plurals>
+    <plurals name="mate_for_black">
+        <item quantity="one">Мат чёрным в %1$d ход</item>
+        <item quantity="few">Мат чёрным в %1$d хода</item>
+        <item quantity="many">Мат чёрным в %1$d ходов</item>
+        <item quantity="other">Мат чёрным в %1$d хода</item>
+    </plurals>
+
+    <string name="error_fen">Некорректная позиция FEN. Нужен ровно один король у каждой стороны и правильный формат.</string>
+    <string name="error_engine_missing">Файл движка не найден. Убедитесь, что libstockfish.so лежит в app/src/main/jniLibs/arm64-v8a, и запускайте приложение на реальном ARM64-телефоне.</string>
+    <string name="error_engine_failed">Ошибка движка: %1$s</string>
+
+    <!-- The order must match TIME_MS in MainActivity: 500, 1000, 3000, 5000, 10000 -->
+    <string-array name="time_names">
+        <item>Полсекунды</item>
+        <item>1 секунда</item>
+        <item>3 секунды</item>
+        <item>5 секунд</item>
+        <item>10 секунд</item>
+    </string-array>
+</resources>

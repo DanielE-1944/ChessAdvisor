@@ -1,6 +1,8 @@
 package com.example.chessadvisor;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -31,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
 
     /** זמני חישוב, באותו סדר כמו time_names ב-strings.xml */
     private static final int[] TIME_MS = {500, 1000, 3000, 5000, 10000};
+    /** קודי השפות, באותו סדר כמו lang_names ב-languages.xml */
+    private static final String[] LANG_CODES = {"en", "he", "ru"};
     private static final String START_FEN =
             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     private static final String KEY_FEN = "fen";
@@ -41,8 +45,8 @@ public class MainActivity extends AppCompatActivity {
 
     private BoardView boardView;
     private TextView tvStatus, tvResult;
-    private Button btnBest;
-    private Spinner spTime;
+    private Button btnBest, btnAnalyze;
+    private Spinner spTime, spLang;
     private EditText etFen;
 
     private Square selected = null;
@@ -58,13 +62,14 @@ public class MainActivity extends AppCompatActivity {
         tvStatus = findViewById(R.id.tvStatus);
         tvResult = findViewById(R.id.tvResult);
         btnBest = findViewById(R.id.btnBest);
+        btnAnalyze = findViewById(R.id.btnAnalyze);
         spTime = findViewById(R.id.spTime);
+        spLang = findViewById(R.id.spLang);
         etFen = findViewById(R.id.etFen);
         Button btnUndo = findViewById(R.id.btnUndo);
         Button btnFlip = findViewById(R.id.btnFlip);
         Button btnReset = findViewById(R.id.btnReset);
         Button btnLoad = findViewById(R.id.btnLoad);
-        Button btnLang = findViewById(R.id.btnLang);
 
         // ה-binary של Stockfish נארז כ-libstockfish.so ומחולץ לתיקיית הספריות של האפליקציה
         File exe = new File(getApplicationInfo().nativeLibraryDir, "libstockfish.so");
@@ -76,15 +81,17 @@ public class MainActivity extends AppCompatActivity {
         spTime.setAdapter(adapter);
         spTime.setSelection(1);
 
+        setupLanguageSpinner();
+
         boardView.setBoard(board);
         boardView.setOnSquareClickListener(this::onSquareClick);
 
-        btnBest.setOnClickListener(v -> analyze());
+        btnBest.setOnClickListener(v -> analyze(false));
+        btnAnalyze.setOnClickListener(v -> analyze(true));
         btnUndo.setOnClickListener(v -> undo());
         btnFlip.setOnClickListener(v -> boardView.setFlipped(!boardView.isFlipped()));
         btnReset.setOnClickListener(v -> loadFen(START_FEN));
         btnLoad.setOnClickListener(v -> loadFen(etFen.getText().toString().trim()));
-        btnLang.setOnClickListener(v -> switchLanguage());
 
         String savedFen = savedInstanceState == null ? null : savedInstanceState.getString(KEY_FEN);
         if (savedFen != null) {
@@ -230,28 +237,61 @@ public class MainActivity extends AppCompatActivity {
 
     // ---------- שפה ----------
 
-    private boolean isHebrew() {
+    /** קוד השפה הנוכחית של האפליקציה: en, he או ru (כל השאר נחשב אנגלית). */
+    private String currentLang() {
         String lang = getResources().getConfiguration().getLocales().get(0).getLanguage();
-        return lang.equals("he") || lang.equals("iw"); // "iw" הוא הקוד הישן של עברית
+        if (lang.equals("he") || lang.equals("iw")) return "he"; // "iw" הוא הקוד הישן של עברית
+        if (lang.equals("ru")) return "ru";
+        return "en";
     }
 
-    /** מחליף בין עברית לאנגלית. אנדרואיד יוצר את המסך מחדש בשפה החדשה (העמדה נשמרת). */
-    private void switchLanguage() {
-        String target = isHebrew() ? "en" : "he";
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(target));
+    private int indexOfLang(String code) {
+        for (int i = 0; i < LANG_CODES.length; i++) {
+            if (LANG_CODES[i].equals(code)) return i;
+        }
+        return 0;
+    }
+
+    /** רשימה נפתחת של שפות. בחירה בשפה אחרת יוצרת את המסך מחדש בשפה החדשה (העמדה נשמרת). */
+    private void setupLanguageSpinner() {
+        ArrayAdapter<CharSequence> langAdapter = ArrayAdapter.createFromResource(
+                this, R.array.lang_names, android.R.layout.simple_spinner_item);
+        langAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spLang.setAdapter(langAdapter);
+        spLang.setSelection(indexOfLang(currentLang()), false);
+        spLang.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String target = LANG_CODES[position];
+                // התעלמות מהבחירה הראשונית ומבחירה של השפה שכבר פעילה
+                if (!target.equals(currentLang())) {
+                    AppCompatDelegate.setApplicationLocales(
+                            LocaleListCompat.forLanguageTags(target));
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
     }
 
     // ---------- Stockfish ----------
 
-    private void analyze() {
+    private void setBusy(boolean value) {
+        busy = value;
+        btnBest.setEnabled(!value);
+        btnAnalyze.setEnabled(!value);
+    }
+
+    private void analyze(boolean full) {
         if (busy) return;
         if (isGameOver()) {
             tvResult.setText(R.string.game_over);
             return;
         }
 
-        busy = true;
-        btnBest.setEnabled(false);
+        setBusy(true);
         tvResult.setText(R.string.thinking);
         boardView.setHint(null, null);
 
@@ -262,17 +302,16 @@ public class MainActivity extends AppCompatActivity {
         executor.execute(() -> {
             try {
                 StockfishEngine.Result result = engine.getBestMove(fen, timeMs);
-                runOnUiThread(() -> showResult(result, whiteToMove));
+                runOnUiThread(() -> showResult(result, whiteToMove, full));
             } catch (IOException e) {
                 runOnUiThread(() -> showEngineError(e));
             }
         });
     }
 
-    private void showResult(StockfishEngine.Result r, boolean whiteToMove) {
+    private void showResult(StockfishEngine.Result r, boolean whiteToMove, boolean full) {
         if (isFinishing() || isDestroyed()) return;
-        busy = false;
-        btnBest.setEnabled(true);
+        setBusy(false);
 
         if (!r.hasMove()) {
             tvResult.setText(R.string.no_moves);
@@ -284,6 +323,11 @@ public class MainActivity extends AppCompatActivity {
         Square to = Square.valueOf(best.substring(2, 4).toUpperCase(Locale.US));
         boardView.setHint(from, to);
 
+        if (full) {
+            tvResult.setText(analysisText(r, whiteToMove));
+            return;
+        }
+
         String text = getString(R.string.best_move_fmt,
                 best.substring(0, 2), best.substring(2, 4));
         String eval = evalText(r, whiteToMove);
@@ -294,6 +338,28 @@ public class MainActivity extends AppCompatActivity {
             text += "\n" + getString(R.string.depth_fmt, r.depth);
         }
         tvResult.setText(text);
+    }
+
+    /** ניתוח ללבן ולשחור. לצד שלא בתורו המהלך הוא התגובה הצפויה (המהלך השני ב-pv). */
+    private String analysisText(StockfishEngine.Result r, boolean whiteToMove) {
+        String[] pv = r.pv.split(" ");
+        String reply = pv.length > 1 ? pv[1] : null;
+        String whiteMove = whiteToMove ? r.bestMove : reply;
+        String blackMove = whiteToMove ? reply : r.bestMove;
+
+        return getString(R.string.an_summary, evalText(r, whiteToMove))
+                + "\n\n" + sideText(Side.WHITE, R.string.an_white, whiteMove)
+                + "\n" + sideText(Side.BLACK, R.string.an_black, blackMove);
+    }
+
+    private String sideText(Side side, int title, String move) {
+        String text = getString(title) + ":\n"
+                + PositionAnalyzer.describe(getResources(), board, side);
+        if (move != null && move.length() >= 4) {
+            text += "• " + getString(R.string.an_plan,
+                    "\u200E" + move.substring(0, 2) + "-" + move.substring(2, 4)) + "\n";
+        }
+        return text;
     }
 
     /** ממיר את ההערכה לנקודת מבט של הלבן. */
@@ -314,8 +380,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showEngineError(IOException e) {
         if (isFinishing() || isDestroyed()) return;
-        busy = false;
-        btnBest.setEnabled(true);
+        setBusy(false);
         if (e instanceof FileNotFoundException) {
             tvResult.setText(R.string.error_engine_missing);
         } else {

@@ -1,0 +1,27 @@
+<resources>
+    <string name="btn_analyze">נתח מצב</string>
+    <string name="an_summary">סיכום: %1$s</string>
+    <string name="an_white">לבן</string>
+    <string name="an_black">שחור</string>
+    <string name="an_material_up">ערך הכלים: יתרון של %1$d</string>
+    <string name="an_material_down">ערך הכלים: חיסרון של %1$d</string>
+    <string name="an_material_equal">ערך הכלים: שווה</string>
+    <string name="an_king_check">המלך בשח</string>
+    <string name="an_king_flank">המלך באגף</string>
+    <string name="an_king_center">המלך במרכז או לא הוצרח</string>
+    <string name="an_center">שליטה במרכז: %1$d</string>
+    <string name="an_undeveloped">כלים קלים שלא פותחו: %1$d</string>
+    <string name="an_isolated">רגלים מבודדים בטור: %1$s</string>
+    <string name="an_doubled">רגלים כפולים בטור: %1$s</string>
+    <string name="an_passed">רגלים חופשיים: %1$s</string>
+    <string name="an_hanging">כלים מותקפים ללא הגנה: %1$s</string>
+    <string name="an_plan">מהלך מומלץ: %1$s</string>
+    <string-array name="piece_names">
+        <item>רגלי</item>
+        <item>פרש</item>
+        <item>רץ</item>
+        <item>צריח</item>
+        <item>מלכה</item>
+        <item>מלך</item>
+    </string-array>
+</resources>

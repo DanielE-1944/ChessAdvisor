@@ -1,0 +1,27 @@
+<resources>
+    <string name="btn_analyze">Анализ позиции</string>
+    <string name="an_summary">Итог: %1$s</string>
+    <string name="an_white">Белые</string>
+    <string name="an_black">Чёрные</string>
+    <string name="an_material_up">Ценность фигур: +%1$d</string>
+    <string name="an_material_down">Ценность фигур: -%1$d</string>
+    <string name="an_material_equal">Ценность фигур: равная</string>
+    <string name="an_king_check">Король под шахом</string>
+    <string name="an_king_flank">Король на фланге</string>
+    <string name="an_king_center">Король в центре или ещё не рокировался</string>
+    <string name="an_center">Контроль центра: %1$d</string>
+    <string name="an_undeveloped">Неразвитые лёгкие фигуры: %1$d</string>
+    <string name="an_isolated">Изолированные пешки на вертикали: %1$s</string>
+    <string name="an_doubled">Сдвоенные пешки на вертикали: %1$s</string>
+    <string name="an_passed">Проходные пешки: %1$s</string>
+    <string name="an_hanging">Под ударом без защиты: %1$s</string>
+    <string name="an_plan">Рекомендуемый ход: %1$s</string>
+    <string-array name="piece_names">
+        <item>Пешка</item>
+        <item>Конь</item>
+        <item>Слон</item>
+        <item>Ладья</item>
+        <item>Ферзь</item>
+        <item>Король</item>
+    </string-array>
+</resources>

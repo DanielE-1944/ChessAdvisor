@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language names are shown in their own language, so they are not translated.
+         The order must match LANG_CODES in MainActivity: en, he, ru -->
+    <string-array name="lang_names" translatable="false">
+        <item>English</item>
+        <item>עברית</item>
+        <item>Русский</item>
+    </string-array>
+</resources>

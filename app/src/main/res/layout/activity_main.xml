@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6F9"
+    android:background="#F3EBDF"
     android:fillViewport="true">
 
     <LinearLayout
@@ -22,18 +22,17 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/title"
-                android:textColor="#222222"
+                android:textColor="#2B1D14"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- מחליף שפה: מציג את שם השפה שאליה עוברים -->
-            <Button
-                android:id="@+id/btnLang"
+            <!-- בחירת שפה: English / עברית / Русский -->
+            <Spinner
+                android:id="@+id/spLang"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:minWidth="0dp"
-                android:text="@string/btn_lang" />
+                android:minWidth="120dp" />
         </LinearLayout>
 
         <TextView
@@ -42,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textColor="#222222"
+            android:textColor="#2B1D14"
             android:textSize="16sp" />
 
         <!-- הלוח (תמיד ריבועי, לפי רוחב המסך) -->
@@ -61,7 +60,7 @@
             android:background="@drawable/card_bg"
             android:minHeight="72dp"
             android:padding="12dp"
-            android:textColor="#222222"
+            android:textColor="#2B1D14"
             android:textSize="15sp" />
 
         <Button
@@ -69,7 +68,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="@string/btn_best" />
+            android:backgroundTint="#8A5A33"
+            android:text="@string/btn_best"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnAnalyze"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#8A5A33"
+            android:text="@string/btn_analyze"
+            android:textColor="#FFFFFF" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -81,7 +90,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/label_time"
-                android:textColor="#555555"
+                android:textColor="#6E5846"
                 android:textSize="13sp" />
 
             <Spinner
@@ -103,7 +112,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:text="@string/btn_undo" />
+                android:maxLines="2"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:backgroundTint="#8A5A33"
+                android:text="@string/btn_undo"
+                android:textColor="#FFFFFF" />
 
             <Button
                 android:id="@+id/btnFlip"
@@ -111,8 +126,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
-                android:layout_weight="1"
-                android:text="@string/btn_flip" />
+                android:layout_weight="1.3"
+                android:maxLines="2"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:backgroundTint="#8A5A33"
+                android:text="@string/btn_flip"
+                android:textColor="#FFFFFF" />
 
             <Button
                 android:id="@+id/btnReset"
@@ -120,7 +141,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:text="@string/btn_reset" />
+                android:maxLines="2"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:backgroundTint="#8A5A33"
+                android:text="@string/btn_reset"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
 
         <TextView
@@ -128,7 +155,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/label_fen"
-            android:textColor="#555555"
+            android:textColor="#6E5846"
             android:textSize="13sp" />
 
         <EditText
@@ -138,7 +165,7 @@
             android:layoutDirection="ltr"
             android:inputType="textMultiLine|textNoSuggestions"
             android:minHeight="48dp"
-            android:textColor="#222222"
+            android:textColor="#2B1D14"
             android:textDirection="ltr"
             android:textSize="13sp" />
 
@@ -146,7 +173,10 @@
             android:id="@+id/btnLoad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_load" />
+            android:backgroundTint="#8A5A33"
+            android:text="@string/btn_load"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 </ScrollView>
+

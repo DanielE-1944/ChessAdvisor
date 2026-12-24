@@ -1,0 +1,27 @@
+<resources>
+    <string name="btn_analyze">Analyze position</string>
+    <string name="an_summary">Summary: %1$s</string>
+    <string name="an_white">White</string>
+    <string name="an_black">Black</string>
+    <string name="an_material_up">Piece value: +%1$d</string>
+    <string name="an_material_down">Piece value: -%1$d</string>
+    <string name="an_material_equal">Piece value: equal</string>
+    <string name="an_king_check">The king is in check</string>
+    <string name="an_king_flank">The king is on the flank</string>
+    <string name="an_king_center">The king is in the center or has not castled</string>
+    <string name="an_center">Control of the center: %1$d</string>
+    <string name="an_undeveloped">Undeveloped minor pieces: %1$d</string>
+    <string name="an_isolated">Isolated pawns on file: %1$s</string>
+    <string name="an_doubled">Doubled pawns on file: %1$s</string>
+    <string name="an_passed">Passed pawns: %1$s</string>
+    <string name="an_hanging">Undefended and attacked: %1$s</string>
+    <string name="an_plan">Suggested move: %1$s</string>
+    <string-array name="piece_names">
+        <item>Pawn</item>
+        <item>Knight</item>
+        <item>Bishop</item>
+        <item>Rook</item>
+        <item>Queen</item>
+        <item>King</item>
+    </string-array>
+</resources>
