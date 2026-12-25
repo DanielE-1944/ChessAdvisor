@@ -1,5 +1,5 @@
 // Change VERSION whenever any file in this folder changes.
-const VERSION = 'chessadvisor-web-1.0';
+const VERSION = 'chessadvisor-web-1.1';
 const FILES = ['./', 'style.css', 'app.js', 'chess.js', 'pieces.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png',
   'engine/stockfish-19-lite-single.js', 'engine/stockfish-19-lite-single.wasm'];

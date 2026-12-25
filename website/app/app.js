@@ -48,6 +48,8 @@ const store = {
 
 const wanted = new URLSearchParams(location.search).get('lang') || store.get('lang') || navigator.language.slice(0, 2).replace('iw', 'he');
 let lang = T[wanted] ? wanted : 'en';
+store.set('lang', lang);
+if (location.search) history.replaceState(null, '', location.pathname);   // a reload keeps the chosen language
 let game = new Chess();
 let startFen = DEFAULT_POSITION;
 let flipped = store.get('flip') === '1';
