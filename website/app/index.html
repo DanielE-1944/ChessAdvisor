@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChessAdvisor</title>
+<meta name="description" content="Set up any chess position and ask Stockfish for the best move. Runs in the browser, also offline.">
+<meta name="theme-color" content="#F3EAE0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChessAdvisor">
+<link rel="canonical" href="https://chessadvisorai.com/app/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" id="home" href="/">ChessAdvisor</a>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="he">עברית</option>
+      <option value="ru">Русский</option>
+    </select>
+  </header>
+
+  <p id="turn" class="turn" role="status"></p>
+  <div id="board" class="board" dir="ltr"></div>
+
+  <section class="card" aria-live="polite">
+    <div id="result" class="result"></div>
+    <div id="detail" class="detail"></div>
+    <button id="play" class="secondary" hidden data-t="play"></button>
+  </section>
+
+  <button id="ask" class="primary"></button>
+
+  <div class="row">
+    <button id="undo" class="secondary" data-t="undo"></button>
+    <button id="flip" class="secondary" data-t="flip"></button>
+    <button id="reset" class="secondary" data-t="reset"></button>
+  </div>
+
+  <div class="field">
+    <label for="time" data-t="time"></label>
+    <select id="time"></select>
+  </div>
+
+  <form id="fenForm" class="field stack">
+    <label for="fen" data-t="fen"></label>
+    <div class="fenrow">
+      <input id="fen" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="secondary" data-t="load"></button>
+    </div>
+    <p id="fenError" class="error" role="alert"></p>
+  </form>
+
+  <section id="install" class="card install" hidden>
+    <h2 data-t="iTitle"></h2>
+    <ol>
+      <li data-t="i1"></li>
+      <li data-t="i2"></li>
+      <li data-t="i3"></li>
+    </ol>
+    <button id="hideInstall" class="secondary" data-t="iHide"></button>
+  </section>
+
+  <footer>
+    <p><span data-t="open"></span>
+      <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 19</a> (<a href="engine/COPYING.txt">GPL v3</a>) ·
+      <a href="https://github.com/jhlywa/chess.js">chess.js</a> (<a href="chess.js.LICENSE.txt">BSD</a>) ·
+      <a href="https://github.com/DanielE-1944/ChessAdvisor">ChessAdvisor</a></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

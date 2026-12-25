@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* device detection: runs before the page is drawn, so the right button is first from the start */
+(function () {
+  var ua = navigator.userAgent;
+  var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.documentElement.setAttribute('data-device', /Android/i.test(ua) ? 'android' : apple ? 'apple' : 'other');
+})();
+</script>
 <title>ChessAdvisor — Шахматный советник для Android: лучший ход от Stockfish</title>
 <meta name="description" content="ChessAdvisor (Шахматный советник): бесплатная шахматная доска для Android со встроенным Stockfish. Расставьте позицию, нажмите одну кнопку и получите лучший ход с оценкой или краткий анализ позиции. Работает без интернета.">
 <meta name="theme-color" content="#F3EBDF">
@@ -57,7 +65,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23B58863'/%3E%3Ctext x='50' y='74' font-size='72' text-anchor='middle' fill='%23fff'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Secular+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --page: #F3EBDF;
@@ -71,7 +79,7 @@
     --go-hover: #6F4626;
     --arrow: #1E7A4F;
     --hint: #66BB6A;
-    --head: "Secular One", "Arial Hebrew", system-ui, sans-serif;
+    --head: "Assistant", "Segoe UI", system-ui, -apple-system, sans-serif;
     --body: "Assistant", "Segoe UI", system-ui, -apple-system, sans-serif;
     color-scheme: light;
   }
@@ -104,7 +112,7 @@
     padding-block: 1rem;
   }
   .mark {
-    font: 400 1.35rem/1 var(--head);
+    font: 800 1.35rem/1 var(--head);
     color: var(--ink);
     text-decoration: none;
   }
@@ -130,7 +138,7 @@
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 29rem); gap: 4rem; }
   }
   h1 {
-    font: 400 clamp(2.3rem, 5.2vw, 3.7rem)/1.1 var(--head);
+    font: 800 clamp(2rem, 5.2vw, 3.7rem)/1.1 var(--head);
     margin: 0 0 1.1rem;
     max-width: 13em;
   }
@@ -246,7 +254,7 @@
 
   /* ---------- sections ---------- */
   .sec { border-top: 1px solid var(--rule); padding-block: 3.25rem; }
-  .sec h2 { font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--head); margin: 0 0 1.75rem; }
+  .sec h2 { font: 800 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--head); margin: 0 0 1.75rem; }
   .steps {
     list-style: none;
     margin: 0;
@@ -265,7 +273,7 @@
   .steps li::before {
     content: counter(step);
     grid-row: 1 / span 2;
-    font: 400 2.3rem/1 var(--head);
+    font: 800 2.3rem/1 var(--head);
     color: var(--go);
   }
   .steps h3, .rows dt { font: 600 1.1rem/1.4 var(--body); margin: 0; }
@@ -343,6 +351,50 @@
   .langmenu li a:hover, .langmenu li a[aria-current="page"] { background: var(--page); }
   .langmenu li a[aria-current="page"] { font-weight: 600; }
 
+  /* ---------- device buttons ---------- */
+  .get { display: grid; gap: 0.75rem; max-width: 30rem; }
+  .dev {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.1rem; border-radius: 10px;
+    border: 2px solid #8B5A2F; background: #FBF6EE; color: var(--ink);
+    text-decoration: none; line-height: 1.35;
+  }
+  .dev:hover { background: #F0E3D0; color: var(--ink); }
+  .dev svg { width: 1.9rem; height: 1.9rem; flex: none; color: #8B5A2F; }
+  .dev b { display: block; font-size: 1.25rem; font-weight: 700; }
+  .dev small { display: block; font-size: 0.95rem; }
+  [data-device="android"] .dev.android, [data-device="apple"] .dev.apple { background: #8B5A2F; color: #fff; order: -1; }
+  [data-device="android"] .dev.android:hover, [data-device="apple"] .dev.apple:hover { background: var(--go-hover); }
+  [data-device="android"] .dev.android svg, [data-device="apple"] .dev.apple svg { color: #fff; }
+  .iphone { max-width: 30rem; margin-top: 1.25rem; }
+  .iphone .box { background: #FBF6EE; border: 1px solid #DCCBB5; border-radius: 10px; padding: 1.25rem 1.1rem; }
+  .iphone h2 { font: 800 1.4rem/1.25 var(--head); margin: 0 0 0.4rem; }
+  .iphone p { margin: 0; }
+  .iphone ol { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+  .iphone li { display: flex; gap: 0.9rem; align-items: flex-start; line-height: 1.45; }
+  .iphone li > svg { width: 2rem; height: 2rem; flex: none; color: #8B5A2F; }
+  .iphone li img { width: 2rem; height: 2rem; flex: none; border-radius: 8px; }
+  .iphone li b { display: block; }
+  .iphone .why { margin-top: 1.25rem; }
+  [data-device="android"] .iphone, [data-device="apple"] #install { display: none; }
+  #install .facts { margin: 0 0 2rem; }
+  dialog {
+    width: min(24rem, calc(100vw - 2rem)); border: 0; border-radius: 14px; padding: 1.4rem;
+    background: #FBF6EE; color: var(--ink); box-shadow: 0 12px 40px rgba(43, 29, 20, 0.35);
+  }
+  dialog::backdrop { background: rgba(43, 29, 20, 0.55); }
+  dialog h2 { font: 800 1.35rem/1.25 var(--head); margin: 0 0 0.4rem; }
+  dialog p { margin: 0 0 1.1rem; }
+  dialog .get { gap: 0.6rem; }
+  dialog a, dialog button {
+    display: block; width: 100%; min-height: 48px; padding: 0.7rem; border-radius: 10px; cursor: pointer;
+    font: 700 1.05rem/1.4 var(--body); text-align: center; text-decoration: none;
+    border: 2px solid #8B5A2F; background: transparent; color: var(--ink);
+  }
+  dialog a:hover { color: var(--ink); }
+  dialog a.main, dialog a.main:hover { background: #8B5A2F; color: #fff; }
+  dialog button { border-color: transparent; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -362,22 +414,24 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <h1 data-i18n="h1">Chess Advisor: спросите у Stockfish лучший ход</h1>
-        <p class="lead" data-i18n="lead">ChessAdvisor — шахматная доска для Android со встроенным Stockfish. Расставьте любую позицию, нажмите одну кнопку и увидите на доске сильнейший ход с оценкой. Приложение работает без интернета.</p>
-        <div class="actions">
-          <a class="btn" id="dl" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-            <span data-i18n="dl">Скачать APK</span>
-          </a>
-          <a href="#install" data-i18n="how_link">Как установить</a>
+        <h1 data-i18n="h1">Спросите у Stockfish лучший ход</h1>
+        <p class="lead" data-i18n="lead">Расставьте любую позицию, нажмите одну кнопку и увидите на доске сильнейший ход с оценкой.</p>
+        <div class="get">
+          <a class="dev android" id="dl" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span><b>Скачать для Samsung и Android</b><small>Файл APK · версия <span class="ver">1.5</span> · <bdi dir="ltr"><span class="size">82</span> MB</bdi></small></span></a>
+          <a class="dev apple" href="/app/?lang=ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v6M9 10h6"/></svg><span><b>Открыть на iPhone и iPad</b><small>Приложение в браузере · без App Store</small></span></a>
         </div>
-        <p class="filehint">ChessAdvisor-1.5.apk · 82 MB</p>
-        <dl class="facts">
-          <div><dt data-i18n="f_version">Версия</dt><dd id="fVersion"></dd></div>
-          <div id="fSizeRow" hidden><dt data-i18n="f_size">Размер</dt><dd id="fSize"></dd></div>
-          <div><dt data-i18n="f_req">Требования</dt><dd data-i18n="f_req_v">Android 7.0 и новее, 64-битный ARM-телефон</dd></div>
-          <div><dt data-i18n="f_lang">Языки</dt><dd data-i18n="f_lang_v">английский, иврит, русский</dd></div>
-        </dl>
+        <section class="iphone">
+          <div class="box">
+          <h2>Добавить на экран «Домой» на iPhone</h2>
+          <p>Сначала откройте приложение кнопкой выше. Затем:</p>
+          <ol>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><div><b>1. Нажмите «Поделиться»</b>Значок рядом с адресной строкой или внизу экрана.</div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><div><b>2. Выберите «На экран „Домой“»</b>Если пункта не видно, прокрутите меню вниз.</div></li>
+            <li><img src="/app/icon-192.png" alt=""><div><b>3. Откройте с иконки</b>ChessAdvisor откроется на весь экран, как приложение.</div></li>
+          </ol>
+          </div>
+          <div class="why"><h2>Почему нет файла для загрузки?</h2><p>Файлы APK предназначены только для Android. На iPhone приложение работает в браузере, без установки файла.</p></div>
+        </section>
       </div>
 
       <div class="demo">
@@ -391,6 +445,34 @@
       </div>
     </section>
   </div>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <h2 data-i18n="h_install">Установка на Samsung и Android</h2>
+      <dl class="facts">
+        <div><dt data-i18n="f_version">Версия</dt><dd id="fVersion"></dd></div>
+        <div id="fSizeRow" hidden><dt data-i18n="f_size">Размер</dt><dd id="fSize"></dd></div>
+        <div><dt data-i18n="f_req">Требования</dt><dd data-i18n="f_req_v">Android 7.0 и новее, 64-битный ARM-телефон</dd></div>
+        <div><dt data-i18n="f_lang">Языки</dt><dd data-i18n="f_lang_v">английский, иврит, русский</dd></div>
+      </dl>
+      <ol class="steps">
+        <li><h3 data-i18n="in1t">Скачайте файл</h3><p data-i18n="in1d">Откройте эту страницу на телефоне и нажмите «Скачать APK». Можно также скачать файл на компьютере и скопировать его на телефон.</p></li>
+        <li><h3 data-i18n="in2t">Разрешите установку</h3><p data-i18n="in2d">Откройте файл. Android может попросить разрешить браузеру или файловому менеджеру устанавливать неизвестные приложения. Включите это разрешение только для одного приложения.</p></li>
+        <li><h3 data-i18n="in3t">Установите и откройте</h3><p data-i18n="in3d">Нажмите «Установить». Если Google Play Protect покажет предупреждение, потому что приложение не из Play Маркета, выберите «Подробнее», затем «Всё равно установить». Если Play Protect предложит проверить приложение, разрешите проверку и дождитесь её завершения перед установкой.</p></li>
+      </ol>
+      <p class="after"><a class="btn" id="dl2" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+        <span data-i18n="dl">Скачать APK</span></a></p>
+
+      <div id="checkBlock" hidden>
+        <h3 class="sub" data-i18n="chk_h">Проверка файла (необязательно)</h3>
+        <p data-i18n="chk_label">Контрольная сумма SHA-256 текущего файла:</p>
+        <div class="hash"><code id="sha"></code><button class="small-btn" id="copyBtn" type="button" data-i18n="copy">Копировать</button></div>
+        <p data-i18n="chk_how">В Windows выполните в PowerShell следующую команду и сравните результат:</p>
+        <code>Get-FileHash ChessAdvisor-1.5.apk -Algorithm SHA256</code>
+      </div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap">
@@ -417,34 +499,13 @@
     </div>
   </section>
 
-  <section class="sec" id="install">
-    <div class="wrap">
-      <h2 data-i18n="h_install">Установка на телефон</h2>
-      <ol class="steps">
-        <li><h3 data-i18n="in1t">Скачайте файл</h3><p data-i18n="in1d">Откройте эту страницу на телефоне и нажмите «Скачать APK». Можно также скачать файл на компьютере и скопировать его на телефон.</p></li>
-        <li><h3 data-i18n="in2t">Разрешите установку</h3><p data-i18n="in2d">Откройте файл. Android может попросить разрешить браузеру или файловому менеджеру устанавливать неизвестные приложения. Включите это разрешение только для одного приложения.</p></li>
-        <li><h3 data-i18n="in3t">Установите и откройте</h3><p data-i18n="in3d">Нажмите «Установить». Если Google Play Protect покажет предупреждение, потому что приложение не из Play Маркета, выберите «Подробнее», затем «Всё равно установить». Если Play Protect предложит проверить приложение, разрешите проверку и дождитесь её завершения перед установкой.</p></li>
-      </ol>
-      <p class="after"><a class="btn" id="dl2" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-        <span data-i18n="dl">Скачать APK</span></a></p>
-
-      <div id="checkBlock" hidden>
-        <h3 class="sub" data-i18n="chk_h">Проверка файла (необязательно)</h3>
-        <p data-i18n="chk_label">Контрольная сумма SHA-256 текущего файла:</p>
-        <div class="hash"><code id="sha"></code><button class="small-btn" id="copyBtn" type="button" data-i18n="copy">Копировать</button></div>
-        <p data-i18n="chk_how">В Windows выполните в PowerShell следующую команду и сравните результат:</p>
-        <code>Get-FileHash ChessAdvisor-1.5.apk -Algorithm SHA256</code>
-      </div>
-    </div>
-  </section>
-
   <section class="sec">
     <div class="wrap">
       <h2 data-i18n="h_faq">Вопросы</h2>
       <div class="faq">
         <details><summary data-i18n="q1">Безопасно ли это устанавливать?</summary><p data-i18n="a1">Приложение не запрашивает разрешений и работает без интернета. Исходный код открыт, а для каждой версии на этой странице указана контрольная сумма, с которой можно сравнить файл.</p></details>
         <details><summary data-i18n="q2">На каких телефонах работает?</summary><p data-i18n="a2">На Android 7.0 и новее с 64-битным процессором ARM — это почти все телефоны, проданные в последние годы. На большинстве эмуляторов для ПК приложение не запустится.</p></details>
+        <details><summary>Работает ли это на iPhone?</summary><p>Да, в браузере. Версия для iPhone находит лучший ход с помощью уменьшенной версии Stockfish 19, которая быстро загружается. Краткий «Анализ позиции» есть только в приложении для Android.</p></details>
         <details><summary data-i18n="q3">Появляется сообщение про 16 КБ. Что-то не так?</summary><p data-i18n="a3">На некоторых новых телефонах Android при запуске может показать уведомление о совместимости, связанное с размером страницы памяти. Его можно закрыть, приложение продолжит работать.</p></details>
         <details><summary data-i18n="q4">Как обновить?</summary><p data-i18n="a4">Сначала удалите старые файлы ChessAdvisor из папки «Загрузки» на телефоне, чтобы по ошибке не установить старую версию. Затем скачайте свежий APK с этой страницы и установите его поверх старой версии.</p></details>
         <details><summary data-i18n="q5">Можно ли использовать Stockfish на Android?</summary><p data-i18n="a5">Да. ChessAdvisor — бесплатный шахматный помощник для Android со встроенным Stockfish: движок работает на телефоне даже без интернета. Расставьте любую позицию, и приложение покажет лучший ход с оценкой и глубиной поиска.</p></details>
@@ -468,9 +529,19 @@
 <footer class="foot">
   <div class="wrap">
     <p data-i18n="foot1">Этот сайт не связан с разработчиками Stockfish и Google.</p>
-    <p data-i18n="foot2">Android — товарный знак Google LLC.</p>
+    <p data-i18n="foot2">Android — товарный знак Google LLC. iPhone, iPad и App Store — товарные знаки Apple Inc.</p>
   </div>
 </footer>
+
+<dialog id="apkWarn" aria-labelledby="apkWarnT">
+  <h2 id="apkWarnT">Этот файл только для Android</h2>
+  <p>Он не установится на iPhone или iPad.</p>
+  <div class="get">
+    <a class="main" href="/app/?lang=ru">Открыть на iPhone</a>
+    <a id="apkAnyway" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk">Всё равно скачать</a>
+    <button type="button" id="apkCancel">Отмена</button>
+  </div>
+</dialog>
 
 <script>
 (function () {
@@ -481,7 +552,7 @@
     version: '1.5',
     sizeMB: '82',      // גודל הקובץ ב-MB. ריק = השורה לא מוצגת
     apkUrl: 'https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk',
-    sha256: 'B103EF6149CCA93D138D5BFECEBF079CE3E041A102BF0727882E7C0F74CB56F6', // ה-SHA-256 של ChessAdvisor.apk. ריק = הבלוק לא מוצג
+    sha256: 'B103EF6149CCA93D138D5BFECEBF079CE3E041A102BF0727882E7C0F74CB56F6', // ה-SHA-256 של ChessAdvisor-1.5.apk. ריק = הבלוק לא מוצג
     sourceUrl: 'https://github.com/DanielE-1944/ChessAdvisor'
   };
 
@@ -688,6 +759,18 @@
     $('srcApp').href = CONFIG.sourceUrl;
     $('srcApp').rel = 'noopener';
     $('fVersion').textContent = CONFIG.version;
+    document.querySelector('.ver').textContent = CONFIG.version;
+    document.querySelector('.size').textContent = CONFIG.sizeMB;
+    $('apkAnyway').href = CONFIG.apkUrl;
+    /* On Apple devices, warn before downloading an APK that cannot be installed there */
+    var warn = $('apkWarn');
+    if (document.documentElement.getAttribute('data-device') === 'apple' && warn.showModal) {
+      [$('dl'), $('dl2')].forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); warn.showModal(); });
+      });
+      $('apkAnyway').addEventListener('click', function () { warn.close(); });
+      $('apkCancel').addEventListener('click', function () { warn.close(); });
+    }
     if (CONFIG.sizeMB) {
       $('fSize').textContent = CONFIG.sizeMB + ' MB';
       $('fSizeRow').hidden = false;

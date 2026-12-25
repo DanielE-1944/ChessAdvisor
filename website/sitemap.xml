@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chessadvisorai.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessadvisorai.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://chessadvisorai.com/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://chessadvisorai.com/ru/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://chessadvisorai.com/he/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessadvisorai.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://chessadvisorai.com/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://chessadvisorai.com/ru/"/>
@@ -18,10 +18,14 @@
   </url>
   <url>
     <loc>https://chessadvisorai.com/ru/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessadvisorai.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://chessadvisorai.com/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://chessadvisorai.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessadvisorai.com/"/>
+  </url>
+  <url>
+    <loc>https://chessadvisorai.com/app/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
