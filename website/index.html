@@ -45,14 +45,14 @@
   "url": "https://chessadvisorai.com/",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Android 7.0+",
-  "softwareVersion": "1.5",
+  "softwareVersion": "1.6",
   "fileSize": "82MB",
   "inLanguage": [
     "en",
     "he",
     "ru"
   ],
-  "downloadUrl": "https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk",
+  "downloadUrl": "https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.6/ChessAdvisor-1.6.apk",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "offers": {
     "@type": "Offer",
@@ -417,7 +417,7 @@
         <h1 data-i18n="h1">Chess Advisor: ask Stockfish for the best move</h1>
         <p class="lead" data-i18n="lead">Set up any position, tap one button, and see the strongest move on the board with an evaluation.</p>
         <div class="get">
-          <a class="dev android" id="dl" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span><b>Download for Samsung and Android</b><small>APK file · version <span class="ver">1.5</span> · <bdi dir="ltr"><span class="size">82</span> MB</bdi></small></span></a>
+          <a class="dev android" id="dl" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.6/ChessAdvisor-1.6.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span><b>Download for Samsung and Android</b><small>APK file · version <span class="ver">1.6</span> · <bdi dir="ltr"><span class="size">82</span> MB</bdi></small></span></a>
           <a class="dev apple" href="/app/?lang=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v6M9 10h6"/></svg><span><b>Open on iPhone and iPad</b><small>Browser app · no App Store</small></span></a>
         </div>
         <section class="iphone">
@@ -460,7 +460,8 @@
         <li><h3 data-i18n="in2t">Allow the installation</h3><p data-i18n="in2d">Open the file. Android may ask you to let your browser or file manager install unknown apps. Turn it on for that one app only.</p></li>
         <li><h3 data-i18n="in3t">Install and open</h3><p data-i18n="in3d">Tap Install. If Google Play Protect shows a warning because the app is not from the Play Store, continue only if you downloaded the file from this page: choose “More details”, then “Install anyway”. If Play Protect offers to scan the app, allow it and wait for it to finish before installing.</p></li>
       </ol>
-      <p class="after"><a class="btn" id="dl2" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk">
+      <p><b>Already have version 1.5 or older?</b> Version 1.6 installs as a separate app. After installing it, uninstall the old ChessAdvisor.</p>
+      <p class="after"><a class="btn" id="dl2" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.6/ChessAdvisor-1.6.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
         <span data-i18n="dl">Download APK</span></a></p>
 
@@ -469,7 +470,7 @@
         <p data-i18n="chk_label">The SHA-256 checksum of the current file:</p>
         <div class="hash"><code id="sha"></code><button class="small-btn" id="copyBtn" type="button" data-i18n="copy">Copy</button></div>
         <p data-i18n="chk_how">On Windows, run this command in PowerShell and compare the result:</p>
-        <code>Get-FileHash ChessAdvisor-1.5.apk -Algorithm SHA256</code>
+        <code>Get-FileHash ChessAdvisor-1.6.apk -Algorithm SHA256</code>
       </div>
     </div>
   </section>
@@ -507,7 +508,7 @@
         <details><summary data-i18n="q2">Which phones work?</summary><p data-i18n="a2">Android 7.0 or newer with a 64-bit ARM processor, which covers nearly all phones sold in recent years. It does not run on most PC emulators.</p></details>
         <details><summary>Does it work on iPhone?</summary><p>Yes, in the browser. The iPhone version finds the best move with a smaller version of Stockfish 19 that loads quickly. The “Analyze position” summary is only in the Android app.</p></details>
         <details><summary data-i18n="q3">A message about 16 KB appears. Is something wrong?</summary><p data-i18n="a3">On some newer phones Android may show a compatibility notice about memory page size when the app starts. You can dismiss it, and the app keeps working.</p></details>
-        <details><summary data-i18n="q4">How do I update?</summary><p data-i18n="a4">First delete any old ChessAdvisor files from your phone’s Downloads folder, so the old version is not installed by mistake. Then download the newest APK from this page and install it over the old one.</p></details>
+        <details><summary data-i18n="q4">How do I update?</summary><p data-i18n="a4">First delete any old ChessAdvisor files from your phone’s Downloads folder, so the old version is not installed by mistake. Then download the newest APK from this page and install it. If you have version 1.5 or older, version 1.6 installs as a separate app, so uninstall the old one afterwards. Later versions will install over 1.6.</p></details>
         <details><summary data-i18n="q5">Can I use Stockfish on Android?</summary><p data-i18n="a5">Yes. ChessAdvisor brings Stockfish to Android as a free chess helper: the engine runs on your phone, even without internet. Set up any position and the app shows the best move with an evaluation and the search depth.</p></details>
       </div>
     </div>
@@ -538,7 +539,7 @@
   <p>It will not install on an iPhone or iPad.</p>
   <div class="get">
     <a class="main" href="/app/?lang=en">Open on iPhone</a>
-    <a id="apkAnyway" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk">Download anyway</a>
+    <a id="apkAnyway" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.6/ChessAdvisor-1.6.apk">Download anyway</a>
     <button type="button" id="apkCancel">Cancel</button>
   </div>
 </dialog>
@@ -549,10 +550,10 @@
 
   /* ===== עדכן כאן אחרי בניית ה-APK ===== */
   var CONFIG = {
-    version: '1.5',
+    version: '1.6',
     sizeMB: '82',      // גודל הקובץ ב-MB. ריק = השורה לא מוצגת
-    apkUrl: 'https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.5/ChessAdvisor-1.5.apk',
-    sha256: 'B103EF6149CCA93D138D5BFECEBF079CE3E041A102BF0727882E7C0F74CB56F6', // ה-SHA-256 של ChessAdvisor-1.5.apk. ריק = הבלוק לא מוצג
+    apkUrl: 'https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.6/ChessAdvisor-1.6.apk',
+    sha256: '5EE35247C816F095312779B1877CFE22750D61F674AA517A9AF9BC2C3693571D', // ה-SHA-256 של ChessAdvisor-1.6.apk. ריק = הבלוק לא מוצג
     sourceUrl: 'https://github.com/DanielE-1944/ChessAdvisor'
   };
 
