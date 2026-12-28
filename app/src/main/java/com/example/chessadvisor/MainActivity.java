@@ -321,15 +321,16 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        String best = r.bestMove; // למשל e2e4 או e7e8q
-        Square from = Square.valueOf(best.substring(0, 2).toUpperCase(Locale.US));
-        Square to = Square.valueOf(best.substring(2, 4).toUpperCase(Locale.US));
-        boardView.setHint(from, to);
-
+        // ניתוח מציג טקסט בלבד; חץ על הלוח מופיע רק בבקשת המהלך הטוב ביותר
         if (full) {
             tvResult.setText(analysisText(r, whiteToMove));
             return;
         }
+
+        String best = r.bestMove; // למשל e2e4 או e7e8q
+        Square from = Square.valueOf(best.substring(0, 2).toUpperCase(Locale.US));
+        Square to = Square.valueOf(best.substring(2, 4).toUpperCase(Locale.US));
+        boardView.setHint(from, to);
 
         String text = getString(R.string.best_move_fmt,
                 best.substring(0, 2), best.substring(2, 4));
