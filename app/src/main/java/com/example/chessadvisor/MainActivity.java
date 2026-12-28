@@ -294,6 +294,9 @@ public class MainActivity extends AppCompatActivity {
         setBusy(true);
         tvResult.setText(R.string.thinking);
         boardView.setHint(null, null);
+        // ביטול הבחירה, כדי שנגיעה אחת בלוח אחרי הניתוח לא תבצע מהלך
+        selected = null;
+        boardView.setSelection(null, null);
 
         final String fen = board.getFen();
         final boolean whiteToMove = board.getSideToMove() == Side.WHITE;

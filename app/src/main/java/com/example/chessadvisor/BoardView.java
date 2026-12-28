@@ -3,6 +3,7 @@ package com.example.chessadvisor;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
@@ -25,7 +26,7 @@ public class BoardView extends View {
     private static final int COLOR_DARK = 0xFFB58863;
     private static final int COLOR_LAST_MOVE = 0x80F6F669;
     private static final int COLOR_SELECTED = 0x8064B5F6;
-    private static final int COLOR_HINT = 0x9966BB6A;
+    private static final int COLOR_HINT = 0xCC2E9E44;
     private static final int COLOR_TARGET = 0x66000000;
 
     private final Paint squarePaint = new Paint();
@@ -33,6 +34,7 @@ public class BoardView extends View {
     private final Paint pieceFill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pieceStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint coordPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path arrowPath = new Path();
 
     private Board board;
     private Square selected;
@@ -131,7 +133,6 @@ public class BoardView extends View {
 
                 if (sq == lastFrom || sq == lastTo) fillSquare(canvas, left, top, size, COLOR_LAST_MOVE);
                 if (sq == selected) fillSquare(canvas, left, top, size, COLOR_SELECTED);
-                if (sq == hintFrom || sq == hintTo) fillSquare(canvas, left, top, size, COLOR_HINT);
 
                 // קואורדינטות: מספר שורה בעמודה השמאלית, אות עמודה בשורה התחתונה
                 coordPaint.setColor(darkSquare ? COLOR_LIGHT : COLOR_DARK);
@@ -166,6 +167,48 @@ public class BoardView extends View {
                 }
             }
         }
+
+        // המהלך המומלץ: חץ מעל הכלים (הצעה בלבד, הכלי לא זז)
+        if (hintFrom != null && hintTo != null) drawHintArrow(canvas, size);
+    }
+
+    /** מצייר חץ ממרכז משבצת המוצא למרכז משבצת היעד. */
+    private void drawHintArrow(Canvas canvas, float size) {
+        float x1 = centerX(hintFrom, size), y1 = centerY(hintFrom, size);
+        float x2 = centerX(hintTo, size), y2 = centerY(hintTo, size);
+        float dx = x2 - x1, dy = y2 - y1;
+        float len = (float) Math.hypot(dx, dy);
+        if (len == 0) return;
+        float ux = dx / len, uy = dy / len; // כיוון החץ
+        float nx = -uy, ny = ux;            // ניצב לחץ
+
+        float half = size * 0.08f;     // חצי עובי הקו
+        float headHalf = size * 0.22f; // חצי רוחב הראש
+        float bx = x2 - ux * size * 0.38f, by = y2 - uy * size * 0.38f; // בסיס הראש
+
+        arrowPath.reset();
+        arrowPath.moveTo(x1 + nx * half, y1 + ny * half);
+        arrowPath.lineTo(bx + nx * half, by + ny * half);
+        arrowPath.lineTo(bx + nx * headHalf, by + ny * headHalf);
+        arrowPath.lineTo(x2, y2);
+        arrowPath.lineTo(bx - nx * headHalf, by - ny * headHalf);
+        arrowPath.lineTo(bx - nx * half, by - ny * half);
+        arrowPath.lineTo(x1 - nx * half, y1 - ny * half);
+        arrowPath.close();
+
+        overlayPaint.setStyle(Paint.Style.FILL);
+        overlayPaint.setColor(COLOR_HINT);
+        canvas.drawPath(arrowPath, overlayPaint);
+    }
+
+    private float centerX(Square sq, float size) {
+        int file = sq.ordinal() % 8;
+        return ((flipped ? 7 - file : file) + 0.5f) * size;
+    }
+
+    private float centerY(Square sq, float size) {
+        int rank = sq.ordinal() / 8;
+        return ((flipped ? rank : 7 - rank) + 0.5f) * size;
     }
 
     private void fillSquare(Canvas canvas, float left, float top, float size, int color) {
