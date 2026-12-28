@@ -15,7 +15,6 @@
     <string name="an_doubled">רגלים כפולים בטור: %1$s</string>
     <string name="an_passed">רגלים חופשיים: %1$s</string>
     <string name="an_hanging">כלים מותקפים ללא הגנה: %1$s</string>
-    <string name="an_plan">מהלך מומלץ: %1$s</string>
     <string-array name="piece_names">
         <item>רגלי</item>
         <item>פרש</item>

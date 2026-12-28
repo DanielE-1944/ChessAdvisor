@@ -15,7 +15,6 @@
     <string name="an_doubled">Doubled pawns on file: %1$s</string>
     <string name="an_passed">Passed pawns: %1$s</string>
     <string name="an_hanging">Undefended and attacked: %1$s</string>
-    <string name="an_plan">Suggested move: %1$s</string>
     <string-array name="piece_names">
         <item>Pawn</item>
         <item>Knight</item>

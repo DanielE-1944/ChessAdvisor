@@ -344,26 +344,16 @@ public class MainActivity extends AppCompatActivity {
         tvResult.setText(text);
     }
 
-    /** ניתוח ללבן ולשחור. לצד שלא בתורו המהלך הוא התגובה הצפויה (המהלך השני ב-pv). */
+    /** ניתוח ללבן ולשחור, בלי מהלך מומלץ (הוא מוצג רק בכפתור המהלך הטוב ביותר). */
     private String analysisText(StockfishEngine.Result r, boolean whiteToMove) {
-        String[] pv = r.pv.split(" ");
-        String reply = pv.length > 1 ? pv[1] : null;
-        String whiteMove = whiteToMove ? r.bestMove : reply;
-        String blackMove = whiteToMove ? reply : r.bestMove;
-
         return getString(R.string.an_summary, evalText(r, whiteToMove))
-                + "\n\n" + sideText(Side.WHITE, R.string.an_white, whiteMove)
-                + "\n" + sideText(Side.BLACK, R.string.an_black, blackMove);
+                + "\n\n" + sideText(Side.WHITE, R.string.an_white)
+                + "\n" + sideText(Side.BLACK, R.string.an_black);
     }
 
-    private String sideText(Side side, int title, String move) {
-        String text = getString(title) + ":\n"
+    private String sideText(Side side, int title) {
+        return getString(title) + ":\n"
                 + PositionAnalyzer.describe(getResources(), board, side);
-        if (move != null && move.length() >= 4) {
-            text += "• " + getString(R.string.an_plan,
-                    "\u200E" + move.substring(0, 2) + "-" + move.substring(2, 4)) + "\n";
-        }
-        return text;
     }
 
     /** ממיר את ההערכה לנקודת מבט של הלבן. */

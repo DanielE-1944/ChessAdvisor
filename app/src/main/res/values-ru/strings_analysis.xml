@@ -15,7 +15,6 @@
     <string name="an_doubled">Сдвоенные пешки на вертикали: %1$s</string>
     <string name="an_passed">Проходные пешки: %1$s</string>
     <string name="an_hanging">Под ударом без защиты: %1$s</string>
-    <string name="an_plan">Рекомендуемый ход: %1$s</string>
     <string-array name="piece_names">
         <item>Пешка</item>
         <item>Конь</item>
