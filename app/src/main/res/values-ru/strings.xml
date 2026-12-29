@@ -31,16 +31,16 @@
     <string name="adv_equal">(равенство)</string>
 
     <plurals name="mate_for_white">
-        <item quantity="one">Мат белым в %1$d ход</item>
-        <item quantity="few">Мат белым в %1$d хода</item>
-        <item quantity="many">Мат белым в %1$d ходов</item>
-        <item quantity="other">Мат белым в %1$d хода</item>
+        <item quantity="one">Мат белыми в %1$d ход</item>
+        <item quantity="few">Мат белыми в %1$d хода</item>
+        <item quantity="many">Мат белыми в %1$d ходов</item>
+        <item quantity="other">Мат белыми в %1$d хода</item>
     </plurals>
     <plurals name="mate_for_black">
-        <item quantity="one">Мат чёрным в %1$d ход</item>
-        <item quantity="few">Мат чёрным в %1$d хода</item>
-        <item quantity="many">Мат чёрным в %1$d ходов</item>
-        <item quantity="other">Мат чёрным в %1$d хода</item>
+        <item quantity="one">Мат чёрными в %1$d ход</item>
+        <item quantity="few">Мат чёрными в %1$d хода</item>
+        <item quantity="many">Мат чёрными в %1$d ходов</item>
+        <item quantity="other">Мат чёрными в %1$d хода</item>
     </plurals>
 
     <string name="error_fen">Некорректная позиция FEN. Нужен ровно один король у каждой стороны и правильный формат.</string>
