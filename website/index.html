@@ -378,6 +378,8 @@
   .iphone li b { display: block; }
   .iphone .why { margin-top: 1.25rem; }
   [data-device="android"] .iphone, [data-device="apple"] #install { display: none; }
+  .online { font-size: 1.1rem; font-weight: 600; }
+  [data-device="apple"] .online { display: none; }
   #install .facts { margin: 0 0 2rem; }
   dialog {
     width: min(24rem, calc(100vw - 2rem)); border: 0; border-radius: 14px; padding: 1.4rem;
@@ -420,6 +422,7 @@
         <div class="get">
           <a class="dev android" id="dl" href="https://github.com/DanielE-1944/ChessAdvisor/releases/download/v1.7/ChessAdvisor-1.7.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span><b>Download for Samsung and Android</b><small>APK file · version <span class="ver">1.7</span> · <bdi dir="ltr"><span class="size">82</span> MB</bdi></small></span></a><a class="howto" href="#install">How to install the APK</a>
           <a class="dev apple" href="/app/?lang=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v6M9 10h6"/></svg><span><b>Open on iPhone and iPad</b><small>Browser app · no App Store</small></span></a>
+          <a class="online" href="/app/?lang=en">No download: find the best move online</a>
         </div>
         <section class="iphone">
           <div class="box">
